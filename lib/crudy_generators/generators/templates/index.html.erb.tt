@@ -1,0 +1,56 @@
+<%% content_for :title, "<%= human_name.pluralize %>" %>
+
+<div class="header-section">
+  <div class="flex justify-between items-center mb-6">
+    <h1 class="text-3xl font-bold text-gray-900"><%%= "<%= human_name.pluralize %>" %></h1>
+    <%%= link_to "New <%= human_name %>", <%= new_path_helper %>, 
+                class: "bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded" %>
+  </div>
+</div>
+
+<div class="bg-white shadow overflow-hidden sm:rounded-md">
+  <ul class="divide-y divide-gray-200">
+    <%% @<%= plural_resource %>.each do |<%= resource_name %>| %>
+      <li>
+        <%%= link_to <%= show_path_helper %>(<%= resource_name %>), class: "block hover:bg-gray-50" do %>
+          <div class="px-4 py-4 sm:px-6">
+            <div class="flex items-center justify-between">
+              <div class="flex-1 min-w-0">
+<% @attributes.first(3).each_with_index do |attr, index| -%>
+<% if index == 0 -%>
+                <p class="text-sm font-medium text-indigo-600 truncate">
+                  <%%= <%= resource_name %>.<%= attr[:name] %> %>
+                </p>
+<% else -%>
+                <p class="text-sm text-gray-500">
+                  <span class="font-medium"><%= attr[:human_name] %>:</span> <%%= <%= resource_name %>.<%= attr[:name] %> %>
+                </p>
+<% end -%>
+<% end -%>
+              </div>
+              <div class="flex-shrink-0 flex">
+                <svg class="h-5 w-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        <%% end %>
+      </li>
+    <%% end %>
+  </ul>
+</div>
+
+<%% if @<%= plural_resource %>.empty? %>
+  <div class="text-center py-12">
+    <svg class="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48">
+      <path d="M34 40h10v-4a6 6 0 00-10.712-3.714M34 40H14m20 0v-4a9.971 9.971 0 00-.712-3.714M14 40H4v-4a6 6 0 0110.713-3.714M14 40v-4c0-1.313.253-2.566.713-3.714m0 0A9.971 9.971 0 0124 24c4.004 0 7.625 2.371 9.287 6.286" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+    <h3 class="mt-2 text-sm font-medium text-gray-900">No <%= human_name.pluralize.downcase %></h3>
+    <p class="mt-1 text-sm text-gray-500">Get started by creating a new <%= human_name.downcase %>.</p>
+    <div class="mt-6">
+      <%%= link_to "New <%= human_name %>", <%= new_path_helper %>, 
+                  class: "inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700" %>
+    </div>
+  </div>
+<%% end %>

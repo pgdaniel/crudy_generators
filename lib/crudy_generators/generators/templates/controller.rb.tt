@@ -1,0 +1,52 @@
+class <%= controller_class_name %> < ApplicationController
+  before_action :set_<%= resource_name %>, only: [:show, :edit, :update, :destroy]
+
+  def index
+    @<%= plural_resource %> = <%= class_name %>.all
+  end
+
+  def show
+  end
+
+  def new
+    @<%= resource_name %> = <%= class_name %>.new
+  end
+
+  def edit
+  end
+
+  def create
+    @<%= resource_name %> = <%= class_name %>.new(<%= resource_name %>_params)
+
+    if @<%= resource_name %>.save
+      redirect_to <%= show_path_helper %>(@<%= resource_name %>), notice: "<%= human_name %> was successfully created."
+    else
+      render :new, status: :unprocessable_entity
+    end
+  end
+
+  def update
+    if @<%= resource_name %>.update(<%= resource_name %>_params)
+      redirect_to <%= show_path_helper %>(@<%= resource_name %>), notice: "<%= human_name %> was successfully updated.", status: :see_other
+    else
+      render :edit, status: :unprocessable_entity
+    end
+  end
+
+  def destroy
+    @<%= resource_name %>.destroy!
+    redirect_to <%= index_path_helper %>, notice: "<%= human_name %> was successfully destroyed.", status: :see_other
+  end
+
+  private
+
+  def set_<%= resource_name %>
+    @<%= resource_name %> = <%= class_name %>.find(params.expect(:id))
+  end
+
+  def <%= resource_name %>_params
+    params.fetch(:<%= resource_name %>, {}).permit(
+      <%= permitted_attributes %>
+    )
+  end
+end
